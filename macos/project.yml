@@ -1,0 +1,54 @@
+# XcodeGen spec. Generate the project with:  cd macos && xcodegen generate
+# The generated RoomConsole.xcodeproj is git-ignored; edit this file instead.
+name: RoomConsole
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+packages:
+  RoomCore:
+    path: ../visionos/RoomCore
+targets:
+  RoomConsole:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+    dependencies:
+      - package: RoomCore
+      - sdk: SceneKit.framework
+    configFiles:
+      Debug: Config/App.xcconfig
+      Release: Config/App.xcconfig
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: Room Console
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        LSApplicationCategoryType: public.app-category.developer-tools
+        NSHighResolutionCapable: true
+        # Filled at build time; the app finds server/index.ts here. Override with the RepoPath default.
+        RoomRepoPath: $(SRCROOT)/..
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          # The browser panel may open plain http pages.
+          NSAllowsArbitraryLoadsInWebContent: true
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_PREVIEWS: YES
+        COMBINE_HIDPI_IMAGES: YES
+schemes:
+  RoomConsole:
+    build:
+      targets:
+        RoomConsole: all
+    run:
+      config: Debug

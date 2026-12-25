@@ -1,0 +1,22 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+# visionOS app (visionos/)
+visionos/build/
+visionos/*.xcodeproj/
+visionos/RoomCore/.build/
+visionos/RoomCore/.swiftpm/
+visionos/Config/Signing.local.xcconfig
+xcuserdata/
+# macOS app (macos/)
+macos/build/
+macos/*.xcodeproj/
+macos/Generated/
+# Saved room layout (server/persist.ts)
+data/
+# Real-home data and local tool settings must never be committed
+*.local.*
+!*.local.*.example
+.env*
+.claude/

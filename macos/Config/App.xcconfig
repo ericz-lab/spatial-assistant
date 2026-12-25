@@ -1,0 +1,8 @@
+// Signing and bundle id for the RoomConsole Mac app.
+// Ad-hoc ("Sign to Run Locally") signing: builds with no developer team and
+// runs on this Mac. No App Sandbox, because the app starts the bun server.
+
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+PRODUCT_BUNDLE_IDENTIFIER = com.example.threedai.RoomConsole

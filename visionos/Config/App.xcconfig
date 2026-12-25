@@ -1,0 +1,10 @@
+// Signing and bundle id for the RoomHeadset app.
+// Do not put your team id here. Copy Signing.local.xcconfig.example to
+// Signing.local.xcconfig (git-ignored) and set DEVELOPMENT_TEAM there.
+
+CODE_SIGN_STYLE = Automatic
+DEVELOPMENT_TEAM =
+BUNDLE_ID_PREFIX = com.example.threedai
+PRODUCT_BUNDLE_IDENTIFIER = $(BUNDLE_ID_PREFIX).RoomHeadset
+
+#include? "Signing.local.xcconfig"

@@ -1,0 +1,5 @@
+// Copy to Signing.local.xcconfig (same folder, git-ignored) and fill in.
+// Team id: Xcode > Settings > Accounts > your Apple ID > team, or developer.apple.com > Membership.
+DEVELOPMENT_TEAM = ABCDE12345
+// Bundle ids must be unique per team; change the prefix if Xcode says the id is taken.
+BUNDLE_ID_PREFIX = com.yourname.threedai

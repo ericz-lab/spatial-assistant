@@ -1,0 +1,21 @@
+{
+  "name": "spatial-assistant",
+  "version": "0.1.0",
+  "description": "A spatial assistant for Apple Vision Pro: the room drawn as a Mac app that a computer-use AI can operate.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot server/index.ts",
+    "start": "bun server/index.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}

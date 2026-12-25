@@ -1,0 +1,56 @@
+# XcodeGen spec. Generate the project with:  cd visionos && xcodegen generate
+# The generated RoomHeadset.xcodeproj is git-ignored; edit this file instead.
+name: RoomHeadset
+options:
+  deploymentTarget:
+    visionOS: "2.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+packages:
+  RoomCore:
+    path: RoomCore
+targets:
+  RoomHeadset:
+    type: application
+    platform: visionOS
+    sources:
+      - path: App
+        excludes: ["Info.plist"]
+    dependencies:
+      - package: RoomCore
+    configFiles:
+      Debug: Config/App.xcconfig
+      Release: Config/App.xcconfig
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: 3D-AI Room
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+          UIApplicationPreferredDefaultSceneSessionRole: UIWindowSceneSessionRoleApplication
+          UISceneConfigurations: {}
+        NSLocalNetworkUsageDescription: Connects to the 3D-AI room server running on your Mac over the local network.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          # The browser panel opens any http/https page the user or the AI asks for.
+          NSAllowsArbitraryLoadsInWebContent: true
+        NSHandsTrackingUsageDescription: Hand tracking lets you calibrate the room with pinches, push the AI cursor and point at things.
+        NSWorldSensingUsageDescription: World tracking places the room, the AI cursor and the chess board at fixed real-world positions.
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "7"
+        SUPPORTED_PLATFORMS: "xros xrsimulator"
+        ENABLE_PREVIEWS: YES
+schemes:
+  RoomHeadset:
+    build:
+      targets:
+        RoomHeadset: all
+    run:
+      config: Debug
